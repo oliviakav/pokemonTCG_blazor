@@ -1,0 +1,61 @@
+is_global = true
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = CA blazor pokemonTCG
+build_property.RootNamespace = CA blazor pokemonTCG
+build_property.ProjectDir = C:\Users\candy\OneDrive - Technological University Dublin\year 4 modules\semester 7\software architecture\blazor\Blazor CA\pokemonTCG_blazor\CA blazor pokemonTCG\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\candy\OneDrive - Technological University Dublin\year 4 modules\semester 7\software architecture\blazor\Blazor CA\pokemonTCG_blazor\CA blazor pokemonTCG
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/candy/OneDrive - Technological University Dublin/year 4 modules/semester 7/software architecture/blazor/Blazor CA/pokemonTCG_blazor/CA blazor pokemonTCG/Components/App.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/candy/OneDrive - Technological University Dublin/year 4 modules/semester 7/software architecture/blazor/Blazor CA/pokemonTCG_blazor/CA blazor pokemonTCG/Components/Pages/Counter.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDb3VudGVyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/candy/OneDrive - Technological University Dublin/year 4 modules/semester 7/software architecture/blazor/Blazor CA/pokemonTCG_blazor/CA blazor pokemonTCG/Components/Pages/Error.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFcnJvci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/candy/OneDrive - Technological University Dublin/year 4 modules/semester 7/software architecture/blazor/Blazor CA/pokemonTCG_blazor/CA blazor pokemonTCG/Components/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/candy/OneDrive - Technological University Dublin/year 4 modules/semester 7/software architecture/blazor/Blazor CA/pokemonTCG_blazor/CA blazor pokemonTCG/Components/Pages/Weather.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xXZWF0aGVyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/candy/OneDrive - Technological University Dublin/year 4 modules/semester 7/software architecture/blazor/Blazor CA/pokemonTCG_blazor/CA blazor pokemonTCG/Components/Routes.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xSb3V0ZXMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/candy/OneDrive - Technological University Dublin/year 4 modules/semester 7/software architecture/blazor/Blazor CA/pokemonTCG_blazor/CA blazor pokemonTCG/Components/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xfSW1wb3J0cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/candy/OneDrive - Technological University Dublin/year 4 modules/semester 7/software architecture/blazor/Blazor CA/pokemonTCG_blazor/CA blazor pokemonTCG/Components/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTWFpbkxheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-afckhr9rvn
+
+[C:/Users/candy/OneDrive - Technological University Dublin/year 4 modules/semester 7/software architecture/blazor/Blazor CA/pokemonTCG_blazor/CA blazor pokemonTCG/Components/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTmF2TWVudS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-btiqe8oab9
+
+[C:/Users/candy/OneDrive - Technological University Dublin/year 4 modules/semester 7/software architecture/blazor/Blazor CA/pokemonTCG_blazor/CA blazor pokemonTCG/Components/Pages/CardPokedex.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDYXJkUG9rZWRleC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-jdxvhx8c49
