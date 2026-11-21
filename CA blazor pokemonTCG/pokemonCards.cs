@@ -3,6 +3,7 @@ namespace CA_blazor_pokemonTCG; // Make sure this matches your project name!
 public class PokemonCardSummary
 {
     public string Id { get; set; } = string.Empty;
+    public string LocalId { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
     public string? Image { get; set; }
 
@@ -25,3 +26,4 @@ public class CardSet
 {
     public string Name { get; set; } = string.Empty;
 }
+

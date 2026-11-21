@@ -2,6 +2,8 @@
 @rendermode InteractiveServer
 @inject HttpClient Http
 
+
+
 <div class="bg-secondary text-light">
 
 <div class=" font-weight-bold text-left text-light p-4 rounded">
@@ -11,9 +13,17 @@
 </div>
 
 
-<div class="mb-4">
-    <input @bind="searchTerm" placeholder="Search card name (e.g. Charizard)" class="form-control d-inline-block w-auto" />
-    <button @onclick="SearchCards" class="btn ma btn-primary">Search Cards</button>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <input @bind="searchTerm" placeholder="Search card name (or leave empty)" class="form-control w-auto" />
+    <button @onclick="SearchCards" class="btn btn-primary">Search Cards</button>
+
+    <select @bind="sortOrder" class="form-select w-auto">
+        <option value="default">Sort: Default (Set Order)</option>
+        <option value="name_asc">Name: A to Z</option>
+        <option value="name_desc">Name: Z to A</option>
+        <option value="id_asc">Card Number: Low to High</option>
+        <option value="id_desc">Card Number: High to Low</option>
+    </select>
 </div>
 
 @if (isLoading)
@@ -27,7 +37,7 @@ else if (cards == null || cards.Count == 0)
 else
 {
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
-        @foreach (var card in cards.Take(200))
+        @foreach (var card in SortedCards.Take(200))
         {
             <div class="col">
                 <div class="card bg-dark text-light h-100 p-3 shadow-sm">
@@ -54,6 +64,27 @@ else
     protected override async Task OnInitializedAsync()
     {
         await SearchCards();
+    }
+
+    private string sortOrder = "default";
+
+    private IEnumerable<PokemonCardSummary> SortedCards
+    {
+        get
+        {
+            if (cards == null) return Enumerable.Empty<PokemonCardSummary>();
+
+            return sortOrder switch
+            {
+                "name_asc" => cards.OrderBy(c => c.Name),
+                "name_desc" => cards.OrderByDescending(c => c.Name),
+                "id_asc" => cards.OrderBy(c => int.TryParse(c.LocalId, out var num) ? num : int.MaxValue)
+                                 .ThenBy(c => c.LocalId),
+                "id_desc" => cards.OrderByDescending(c => int.TryParse(c.LocalId, out var num) ? num : -1)
+                                   .ThenByDescending(c => c.LocalId),
+                _ => cards
+            };
+        }
     }
 
     private async Task SearchCards()
