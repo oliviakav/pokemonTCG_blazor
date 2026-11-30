@@ -11,8 +11,16 @@
       "RelativeMoniker": "D:0:0:{BB1511DB-8736-4806-AE82-409DD2F178B4}|CA blazor pokemonTCG\\CA blazor pokemonTCG.csproj|solutionrelative:ca blazor pokemontcg\\pokemoncards.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{BB1511DB-8736-4806-AE82-409DD2F178B4}|CA blazor pokemonTCG\\CA blazor pokemonTCG.csproj|c:\\users\\candy\\onedrive - technological university dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\blazor ca\\pokemontcg_blazor\\ca blazor pokemontcg\\components\\pages\\error.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB1511DB-8736-4806-AE82-409DD2F178B4}|CA blazor pokemonTCG\\CA blazor pokemonTCG.csproj|solutionrelative:ca blazor pokemontcg\\components\\pages\\error.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{BB1511DB-8736-4806-AE82-409DD2F178B4}|CA blazor pokemonTCG\\CA blazor pokemonTCG.csproj|c:\\users\\candy\\onedrive - technological university dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\blazor ca\\pokemontcg_blazor\\ca blazor pokemontcg\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{BB1511DB-8736-4806-AE82-409DD2F178B4}|CA blazor pokemonTCG\\CA blazor pokemonTCG.csproj|solutionrelative:ca blazor pokemontcg\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB1511DB-8736-4806-AE82-409DD2F178B4}|CA blazor pokemonTCG\\CA blazor pokemonTCG.csproj|c:\\users\\candy\\onedrive - technological university dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\blazor ca\\pokemontcg_blazor\\ca blazor pokemontcg\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB1511DB-8736-4806-AE82-409DD2F178B4}|CA blazor pokemonTCG\\CA blazor pokemonTCG.csproj|solutionrelative:ca blazor pokemontcg\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -32,7 +40,7 @@
               "RelativeDocumentMoniker": "CA blazor pokemonTCG\\Components\\Pages\\CardPokedex.razor",
               "ToolTip": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\CA blazor pokemonTCG\\Components\\Pages\\CardPokedex.razor",
               "RelativeToolTip": "CA blazor pokemonTCG\\Components\\Pages\\CardPokedex.razor",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAACcAAAAlAAAAAAAAAA==",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAawHcAAAB+AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-11-21T18:51:22.24Z",
               "IsPinned": true,
@@ -40,7 +48,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "NavMenu.razor",
               "DocumentMoniker": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\CA blazor pokemonTCG\\Components\\Layout\\NavMenu.razor",
               "RelativeDocumentMoniker": "CA blazor pokemonTCG\\Components\\Layout\\NavMenu.razor",
@@ -60,7 +68,7 @@
               "RelativeDocumentMoniker": "CA blazor pokemonTCG\\pokemonCards.cs",
               "ToolTip": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\CA blazor pokemonTCG\\pokemonCards.cs",
               "RelativeToolTip": "CA blazor pokemonTCG\\pokemonCards.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAcwCMAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-21T18:51:42.652Z",
               "IsPinned": true,
@@ -73,6 +81,32 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{bdada759-5db7-402f-96e3-402b17c8c5b4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Error.razor",
+              "DocumentMoniker": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\CA blazor pokemonTCG\\Components\\Pages\\Error.razor",
+              "RelativeDocumentMoniker": "CA blazor pokemonTCG\\Components\\Pages\\Error.razor",
+              "ToolTip": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\CA blazor pokemonTCG\\Components\\Pages\\Error.razor",
+              "RelativeToolTip": "CA blazor pokemonTCG\\Components\\Pages\\Error.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T14:04:06.157Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\CA blazor pokemonTCG\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "CA blazor pokemonTCG\\Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\CA blazor pokemonTCG\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "CA blazor pokemonTCG\\Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T14:03:21.856Z",
+              "EditorCaption": ""
             }
           ]
         }

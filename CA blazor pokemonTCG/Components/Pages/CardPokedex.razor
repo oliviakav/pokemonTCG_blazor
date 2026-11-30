@@ -2,8 +2,6 @@
 @rendermode InteractiveServer
 @inject HttpClient Http
 
-
-
 <div class="bg-secondary text-light">
 
 <div class=" font-weight-bold text-left text-light p-4 rounded">
@@ -40,14 +38,16 @@ else
         @foreach (var card in SortedCards.Take(200))
         {
             <div class="col">
-                <div class="card bg-dark text-light h-100 p-3 shadow-sm">
+                <div class="card bg-dark text-light h-100 p-3 shadow-sm"
+                      style="cursor: pointer;"
+                      @onclick="() => SelectCard(card.Id)">
                     <img src="@card.HighResImageUrl" 
                         onerror="this.onerror=null; this.src='https://pokemon.com';"
                         class="card-img-top p-2" 
                         alt="@card.Name" />
                     <div class="card-body text-center">
                         <h6 class="card-title">@card.Name</h6>
-                        <small class=" text-whitw">ID: @card.Id</small>
+                        <small class=" text-white">ID: @card.Id</small>
                     </div>
                 </div>
             </div>
@@ -56,10 +56,124 @@ else
 }
 </div>
 
+@if (isLoadingDetail || selectedCard != null)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.75);" @onclick="CloseModal">
+        <div class="modal-dialog modal-lg modal-dialog-centered" @onclick:stopPropagation="true">
+            <div class="modal-content bg-dark text-white border-secondary">
+                @if (isLoadingDetail)
+                {
+                    <div class="modal-body text-center p-5">
+                        <p class="fs-5 mb-0"><em>Loading card details...</em></p>
+                    </div>
+                }
+                else if (selectedCard != null)
+                {
+                    <div class="modal-header border-secondary">
+                        <h4 class="modal-title">@selectedCard.Name</h4>
+                        <button type="button" class="btn-close btn-close-white" @onclick="CloseModal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-md-5 text-center">
+                                <img src="@selectedCard.HighResImageUrl" class="img-fluid rounded shadow" alt="@selectedCard.Name" />
+                            </div>
+                            <div class="col-md-7">
+                                <ul class="list-group list-group-flush mb-3">
+                                    @if (selectedCard.DexId != null && selectedCard.DexId.Any())
+                                    {
+                                        <li class="list-group-item bg-dark text-white border-secondary">
+                                            <strong>Pokédex #:</strong> #@string.Join(", #", selectedCard.DexId)
+                                        </li>
+                                    }
+                                    @if (selectedCard.Hp.HasValue)
+                                    {
+                                        <li class="list-group-item bg-dark text-white border-secondary">
+                                            <strong>HP:</strong> @selectedCard.Hp
+                                        </li>
+                                    }
+                                    @if (selectedCard.Types != null && selectedCard.Types.Any())
+                                    {
+                                        <li class="list-group-item bg-dark text-white border-secondary">
+                                            <strong>Type:</strong> @string.Join(", ", selectedCard.Types)
+                                        </li>
+                                    }
+                                    <li class="list-group-item bg-dark text-white border-secondary">
+                                        <strong>Set:</strong> @(selectedCard.Set?.Name ?? "Unknown")
+                                    </li>
+                                    <li class="list-group-item bg-dark text-white border-secondary">
+                                        <strong>Rarity:</strong> @(selectedCard.Rarity ?? "Unknown")
+                                    </li>
+                                    <li class="list-group-item bg-dark text-white border-secondary">
+                                        <strong>Illustrator:</strong> @(selectedCard.Illustrator ?? "Unknown")
+                                    </li>
+                                </ul>
+
+                                @if (selectedCard.Attacks != null && selectedCard.Attacks.Any())
+                                {
+                                    <h6>Attacks</h6>
+                                    @foreach (var attack in selectedCard.Attacks)
+                                    {
+                                        <div class="p-2 mb-2 rounded bg-secondary bg-opacity-25">
+                                            <div class="d-flex justify-content-between">
+                                                <strong>@attack.Name</strong>
+                                                @if (attack.Damage != null && !string.IsNullOrEmpty(attack.Damage.ToString()))
+                                                {
+                                                    <span class="badge bg-danger">@attack.Damage</span>
+                                                }
+                                            </div>
+                                            @if (!string.IsNullOrEmpty(attack.Effect))
+                                            {
+                                                <small class="text-light d-block mt-1">@attack.Effect</small>
+                                            }
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary">
+                        <button type="button" class="btn btn-secondary" @onclick="CloseModal">Close</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+
 @code {
     private string searchTerm;
     private List<PokemonCardSummary>? cards;
     private bool isLoading = false;
+    private PokemonCardDetail? selectedCard;
+    private bool isLoadingDetail = false;
+
+    private async Task SelectCard(string cardId)
+    {
+        isLoadingDetail = true;
+        selectedCard = null;
+
+        try
+        {
+            var host = "https://" + "api.tcgdex.net";
+            var path = "/v2/en/cards/";
+            selectedCard = await Http.GetFromJsonAsync<PokemonCardDetail>(host + path + Uri.EscapeDataString(cardId));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"DETAIL ERROR: {ex.Message}");
+        }
+        finally
+        {
+            isLoadingDetail = false;
+        }
+    }
+
+    private void CloseModal()
+    {
+        selectedCard = null;
+    }
 
     protected override async Task OnInitializedAsync()
     {
