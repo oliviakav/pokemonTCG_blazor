@@ -10,20 +10,28 @@
     </h3>
 </div>
 
-
-<div class="d-flex flex-wrap gap-2 mb-4">
+@* this is the search box and the sort bar ui *@
+<div class="d-flex flex-wrap align-items-center gap-2 mb-4">
     <input @bind="searchTerm" placeholder="Search card name (or leave empty)" class="form-control w-auto" />
     <button @onclick="SearchCards" class="btn btn-primary">Search Cards</button>
 
-    <select @bind="sortOrder" class="form-select w-auto">
+    <select @bind="sortOrder" @bind:after="ResetPaging" class="form-select w-auto">
         <option value="default">Sort: Default (Set Order)</option>
         <option value="name_asc">Name: A to Z</option>
         <option value="name_desc">Name: Z to A</option>
         <option value="id_asc">Card Number: Low to High</option>
         <option value="id_desc">Card Number: High to Low</option>
     </select>
+
+    <div class="form-check form-switch ms-2">
+        <input class="form-check-input" type="checkbox" id="scrollToggle" @bind="isContinuousScroll" @bind:after="ResetPaging">
+        <label class="form-check-label text-dark fw-semibold" for="scrollToggle">
+            Continuous Scroll Mode
+        </label>
+    </div>
 </div>
 
+@* this is the search box and the sort bar functionality *@
 @if (isLoading)
 {
     <p><em>Shuffling deck...</em></p>
@@ -56,6 +64,58 @@ else
 }
 </div>
 
+@* grabbing each card *@
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
+    @foreach (var card in DisplayedCards)
+    {
+        <div class="col">
+            <div class="card bg-dark text-light h-100 p-3 shadow-sm"
+                 style="cursor: pointer;"
+                 @onclick="() => SelectCard(card.Id)">
+                <img src="@card.HighResImageUrl" class="card-img-top p-2" alt="@card.Name" />
+                <div class="card-body text-center">
+                    <h6 class="card-title">@card.Name</h6>
+                    <small class="text-white">ID: @card.Id</small>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@* continous scroll *@
+<div class="d-flex justify-content-center align-items-center gap-3 my-4">
+    @if (isContinuousScroll)
+    {
+        @if (scrollItemsCount < TotalCards)
+        {
+            <button class="btn btn-dark px-4" @onclick="LoadMoreCards">
+                Load More Cards (@scrollItemsCount of @TotalCards shown)
+            </button>
+        }
+        else if (TotalCards > 0)
+        {
+            <span class="badge bg-dark p-2">All @TotalCards cards loaded</span>
+        }
+    }
+
+    @* pages *@
+    else if (TotalPages > 1)
+    {
+        <button class="btn btn-dark" disabled="@(currentPage <= 1)" @onclick="PreviousPage">
+            &laquo; Previous
+        </button>
+
+        <span class="fw-bold text-dark">
+            Page @currentPage of @TotalPages (@TotalCards cards)
+        </span>
+
+        <button class="btn btn-dark" disabled="@(currentPage >= TotalPages)" @onclick="NextPage">
+            Next &raquo;
+        </button>
+    }
+</div>
+
+@* card details *@
 @if (isLoadingDetail || selectedCard != null)
 {
     <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.75);" @onclick="CloseModal">
@@ -148,27 +208,74 @@ else
     private bool isLoading = false;
     private PokemonCardDetail? selectedCard;
     private bool isLoadingDetail = false;
+    private bool isContinuousScroll = false;
+    private int pageSize = 20;
+    private int currentPage = 1;
+    private int scrollItemsCount = 20;
 
-    private async Task SelectCard(string cardId)
+    private int TotalCards => SortedCards.Count();
+    private int TotalPages => (int)Math.Ceiling((double)TotalCards / pageSize);
+
+    private IEnumerable<PokemonCardSummary> DisplayedCards
     {
-        isLoadingDetail = true;
-        selectedCard = null;
-
-        try
+        get
         {
-            var host = "https://" + "api.tcgdex.net";
-            var path = "/v2/en/cards/";
-            selectedCard = await Http.GetFromJsonAsync<PokemonCardDetail>(host + path + Uri.EscapeDataString(cardId));
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"DETAIL ERROR: {ex.Message}");
-        }
-        finally
-        {
-            isLoadingDetail = false;
+            if (isContinuousScroll)
+            {
+                // Continuous mode: it adds more cards when the button is clicked
+                return SortedCards.Take(scrollItemsCount);
+            }
+            else
+            {
+                // Paged mode: shows exactly 204 cards on each page
+                return SortedCards
+                    .Skip((currentPage - 1) * pageSize)
+                    .Take(pageSize);
+            }
         }
     }
+
+    private void ResetPaging()
+    {
+        currentPage = 1;
+        scrollItemsCount = pageSize;
+    }
+
+    private void NextPage()
+    {
+        if (currentPage < TotalPages) currentPage++;
+    }
+
+    private void PreviousPage()
+    {
+        if (currentPage > 1) currentPage--;
+    }
+
+    private void LoadMoreCards()
+    {
+        scrollItemsCount += pageSize;
+    }
+
+        private async Task SelectCard(string cardId)
+        {
+            isLoadingDetail = true;
+            selectedCard = null;
+
+            try
+            {
+                var host = "https://" + "api.tcgdex.net";
+                var path = "/v2/en/cards/";
+                selectedCard = await Http.GetFromJsonAsync<PokemonCardDetail>(host + path + Uri.EscapeDataString(cardId));
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"DETAIL ERROR: {ex.Message}");
+            }
+            finally
+            {
+                isLoadingDetail = false;
+            }
+        }
 
     private void CloseModal()
     {
@@ -211,7 +318,7 @@ else
 
             if (string.IsNullOrWhiteSpace(searchTerm))
             {
-                // Fetch all cards when the search box is empty
+                // if search is empty it fetches everything
                 url = host + "/v2/en/cards";
             }
             else
@@ -222,7 +329,7 @@ else
 
             var result = await Http.GetFromJsonAsync<List<PokemonCardSummary>>(url);
         
-            // Keep only cards that actually have an image URL in the database
+            // had an issue with images not loading for some cards this removes those cards
             cards = result?.Where(c => !string.IsNullOrEmpty(c.Image)).ToList();
         }
         catch (Exception ex)
