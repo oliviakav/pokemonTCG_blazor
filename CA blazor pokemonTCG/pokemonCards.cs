@@ -35,3 +35,20 @@ public class CardAttack
     public object? Damage { get; set; }
     public string? Effect { get; set; }
 }
+
+public class PokemonSeriesSummary
+{
+    public string Id { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+}
+
+public class PokemonSeriesDetail : PokemonSeriesSummary
+{
+    public List<SeriesSetSummary> Sets { get; set; } = new();
+}
+
+public class SeriesSetSummary
+{
+    public string Id { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+}

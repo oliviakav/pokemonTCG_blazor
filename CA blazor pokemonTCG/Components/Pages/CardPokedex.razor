@@ -10,9 +10,18 @@
     </h3>
 </div>
 
-@* this is the search box and the sort bar ui *@
+@* this is the bar at the top search box, filters, sort and continous/pages scroll *@
 <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
     <input @bind="searchTerm" placeholder="Search card name (or leave empty)" class="form-control w-auto" />
+
+    <select @bind="selectedSeriesId" class="form-select w-auto">
+        <option value="">All Series</option>
+        @foreach (var series in allSeries)
+        {
+            <option value="@series.Id">@series.Name</option>
+        }
+    </select>
+
     <button @onclick="SearchCards" class="btn btn-primary">Search Cards</button>
 
     <select @bind="sortOrder" @bind:after="ResetPaging" class="form-select w-auto">
@@ -31,7 +40,6 @@
     </div>
 </div>
 
-@* this is the search box and the sort bar functionality *@
 @if (isLoading)
 {
     <p><em>Shuffling deck...</em></p>
@@ -201,13 +209,14 @@ else
     </div>
 }
 
-
 @code {
     private string searchTerm;
     private List<PokemonCardSummary>? cards;
     private bool isLoading = false;
+
     private PokemonCardDetail? selectedCard;
     private bool isLoadingDetail = false;
+
     private bool isContinuousScroll = false;
     private int pageSize = 20;
     private int currentPage = 1;
@@ -215,6 +224,9 @@ else
 
     private int TotalCards => SortedCards.Count();
     private int TotalPages => (int)Math.Ceiling((double)TotalCards / pageSize);
+
+    private List<PokemonSeriesSummary> allSeries = new();
+    private string selectedSeriesId = "";
 
     private IEnumerable<PokemonCardSummary> DisplayedCards
     {
@@ -282,10 +294,6 @@ else
         selectedCard = null;
     }
 
-    protected override async Task OnInitializedAsync()
-    {
-        await SearchCards();
-    }
 
     private string sortOrder = "default";
 
@@ -308,39 +316,57 @@ else
         }
     }
 
-    private async Task SearchCards()
+protected override async Task OnInitializedAsync()
+{
+    try
     {
-        isLoading = true;
-        try
-        {
-            var host = "https://" + "api.tcgdex.net";
-            string url;
-
-            if (string.IsNullOrWhiteSpace(searchTerm))
-            {
-                // if search is empty it fetches everything
-                url = host + "/v2/en/cards";
-            }
-            else
-            {
-                var query = Uri.EscapeDataString(searchTerm.Trim());
-                url = host + "/v2/en/cards?name=" + query;
-            }
-
-            var result = await Http.GetFromJsonAsync<List<PokemonCardSummary>>(url);
-        
-            // had an issue with images not loading for some cards this removes those cards
-            cards = result?.Where(c => !string.IsNullOrEmpty(c.Image)).ToList();
-        }
-        catch (Exception ex)
-        {
-            cards = new List<PokemonCardSummary>();
-            Console.WriteLine($"API ERROR: {ex.Message}");
-        }
-        finally
-        {
-            isLoading = false;
-        }
+        var host = "https://" + "api.tcgdex.net";
+        allSeries = await Http.GetFromJsonAsync<List<PokemonSeriesSummary>>(host + "/v2/en/series") ?? new();
     }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"SERIES LIST ERROR: {ex.Message}");
+    }
+
+    await SearchCards();
+}
+
+private async Task SearchCards()
+{
+    isLoading = true;
+    try
+    {
+        var host = "https://" + "api.tcgdex.net";
+        string url = string.IsNullOrWhiteSpace(searchTerm)
+            ? host + "/v2/en/cards"
+            : host + "/v2/en/cards?name=" + Uri.EscapeDataString(searchTerm.Trim());
+
+        var result = await Http.GetFromJsonAsync<List<PokemonCardSummary>>(url);
+        var validCards = result?.Where(c => !string.IsNullOrEmpty(c.Image)) ?? Enumerable.Empty<PokemonCardSummary>();
+
+        if (!string.IsNullOrEmpty(selectedSeriesId))
+        {
+            var serieDetail = await Http.GetFromJsonAsync<PokemonSeriesDetail>(host + "/v2/en/series/" + selectedSeriesId);
+            if (serieDetail != null && serieDetail.Sets.Any())
+            {
+                var setPrefixes = serieDetail.Sets.Select(s => s.Id + "-").ToList();
+                validCards = validCards.Where(c => setPrefixes.Any(prefix => c.Id.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)));
+            }
+        }
+
+        cards = validCards.ToList();
+        ResetPaging();
+    }
+    catch (Exception ex)
+    {
+        cards = new List<PokemonCardSummary>();
+        Console.WriteLine($"API ERROR: {ex.Message}");
+    }
+    finally
+    {
+        isLoading = false;
+    }
+}
+
 
 }
