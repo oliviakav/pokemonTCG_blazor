@@ -18,8 +18,7 @@ public class PokedexE2ETests
     {
         _playwright = await Playwright.CreateAsync();
 
-        // Headless = false forces the real browser window to pop open on your screen!
-        // SlowMo = 600 slows down clicks by 0.6 seconds so you can watch it happen
+
         _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {
             Headless = false,

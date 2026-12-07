@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CA_blazor_pokemonTCG")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0a1aa7dcc699515a60b41194c31dfabd644e91a8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e6aea1867f14356e20866f5109a52a93527d2d5a")]
 [assembly: System.Reflection.AssemblyProductAttribute("CA_blazor_pokemonTCG")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CA_blazor_pokemonTCG")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

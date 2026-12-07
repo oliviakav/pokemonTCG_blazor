@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("pokemonTCG.tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0a1aa7dcc699515a60b41194c31dfabd644e91a8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("pokemonTCG.tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("pokemonTCG.tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,4 +1,4 @@
-namespace CA_blazor_pokemonTCG; // Make sure this matches your project name!
+namespace CA_blazor_pokemonTCG; 
 
 public class PokemonCardSummary
 {
@@ -7,7 +7,6 @@ public class PokemonCardSummary
     public string Name { get; set; } = string.Empty;
     public string? Image { get; set; }
 
-    // TCGdex requires appending quality + file extension to the base image URL
     public string HighResImageUrl => string.IsNullOrEmpty(Image)
         ? "https://placeholder.com"
         : $"{Image}/high.webp";

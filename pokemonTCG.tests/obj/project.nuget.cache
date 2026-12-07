@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "vGea7QMUVLs=",
+  "dgSpecHash": "FA1efY5nHhM=",
   "success": true,
-  "projectFilePath": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\pokemonTCG.tests\\pokemonTCG.tests.csproj",
+  "projectFilePath": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG.tests\\pokemonTCG.tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\candy\\.nuget\\packages\\coverlet.collector\\6.0.2\\coverlet.collector.6.0.2.nupkg.sha512",
     "C:\\Users\\candy\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\6.0.0\\microsoft.bcl.asyncinterfaces.6.0.0.nupkg.sha512",
