@@ -23,9 +23,6 @@ jobs:
       - name: Restore and Build Solution
         run: dotnet build "CA blazor pokemonTCG.sln" --configuration Release
 
-      - name: Install Playwright Chromium
-        run: pwsh pokemonTCG.tests/bin/Release/net9.0/playwright.ps1 install chromium --with-deps
-
       - name: Run Playwright E2E Tests
         run: |
           dotnet run --project "CA blazor pokemonTCG/CA blazor pokemonTCG.csproj" --configuration Release --no-build --urls "http://localhost:5000" &
