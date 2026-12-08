@@ -40,37 +40,6 @@
     </div>
 </div>
 
-@if (isLoading)
-{
-    <p><em>Shuffling deck...</em></p>
-}
-else if (cards == null || cards.Count == 0)
-{
-    <p class="text-danger">No cards found matching "@searchTerm".</p>
-}
-else
-{
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
-        @foreach (var card in SortedCards.Take(200))
-        {
-            <div class="col">
-                <div class="card bg-dark text-light h-100 p-3 shadow-sm"
-                      style="cursor: pointer;"
-                      @onclick="() => SelectCard(card.Id)">
-                    <img src="@card.HighResImageUrl" 
-                        onerror="this.onerror=null; this.src='https://pokemon.com';"
-                        class="card-img-top p-2" 
-                        alt="@card.Name" />
-                    <div class="card-body text-center">
-                        <h6 class="card-title">@card.Name</h6>
-                        <small class=" text-white">ID: @card.Id</small>
-                    </div>
-                </div>
-            </div>
-        }
-    </div>
-}
-</div>
 
 @* grabbing each card *@
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
@@ -88,6 +57,7 @@ else
             </div>
         </div>
     }
+</div>
 </div>
 
 @* continous scroll *@
@@ -343,14 +313,24 @@ private async Task SearchCards()
 
         var result = await Http.GetFromJsonAsync<List<PokemonCardSummary>>(url);
         var validCards = result?.Where(c => !string.IsNullOrEmpty(c.Image)) ?? Enumerable.Empty<PokemonCardSummary>();
+        var seriesList = await Http.GetFromJsonAsync<List<PokemonSeriesSummary>>(host + "/v2/en/series") ?? new();
+        allSeries = seriesList
+            .Where(s => !string.Equals(s.Id, "misc", StringComparison.OrdinalIgnoreCase))
+            .ToList();
 
         if (!string.IsNullOrEmpty(selectedSeriesId))
         {
-            var serieDetail = await Http.GetFromJsonAsync<PokemonSeriesDetail>(host + "/v2/en/series/" + selectedSeriesId);
-            if (serieDetail != null && serieDetail.Sets.Any())
+            var serieDetail = await Http.GetFromJsonAsync<PokemonSeriesDetail>(host + "/v2/en/series/" + Uri.EscapeDataString(selectedSeriesId));
+            if (serieDetail?.Sets != null && serieDetail.Sets.Any())
             {
-                var setPrefixes = serieDetail.Sets.Select(s => s.Id + "-").ToList();
-                validCards = validCards.Where(c => setPrefixes.Any(prefix => c.Id.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)));
+                var setPrefixes = serieDetail.Sets
+                    .Where(s => s != null && !string.IsNullOrEmpty(s.Id))
+                    .Select(s => s.Id + "-")
+                    .ToList();
+
+                validCards = validCards.Where(c =>
+                    !string.IsNullOrEmpty(c.Id) &&
+                    setPrefixes.Any(prefix => c.Id.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)));
             }
         }
 

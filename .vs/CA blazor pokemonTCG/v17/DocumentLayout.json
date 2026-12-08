@@ -36,7 +36,7 @@
               "RelativeDocumentMoniker": "CA blazor pokemonTCG\\Components\\Pages\\CardPokedex.razor",
               "ToolTip": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\CA blazor pokemonTCG\\Components\\Pages\\CardPokedex.razor",
               "RelativeToolTip": "CA blazor pokemonTCG\\Components\\Pages\\CardPokedex.razor",
-              "ViewState": "AgIAAHEAAAAAAAAAAAAAAIQAAAARAAAAAAAAAA==",
+              "ViewState": "AgIAACoBAAAAAAAAAAAYwD8BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-11-21T18:51:22.24Z",
               "IsPinned": true,
@@ -86,8 +86,7 @@
               "RelativeToolTip": "CA blazor pokemonTCG\\pokemonTCG.tests.sln",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002855|",
-              "WhenOpened": "2026-12-08T10:32:49.949Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-08T10:32:49.949Z"
             }
           ]
         }
