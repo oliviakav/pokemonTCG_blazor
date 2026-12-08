@@ -8,4 +8,8 @@
     <AssemblyName>$(AssemblyName.Replace(' ', '_'))</AssemblyName>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Include="pokemonTCG.tests.sln" />
+  </ItemGroup>
+
 </Project>

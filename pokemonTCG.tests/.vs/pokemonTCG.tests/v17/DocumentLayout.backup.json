@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG.tests\\",
+  "WorkspaceRootPath": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\pokemonTCG.tests\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{97665E3E-1D7E-2328-C692-A78B89DEB352}|pokemonTCG.tests.csproj|c:\\users\\candy\\onedrive - technological university dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\blazor ca\\pokemontcg.tests\\unittest1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{97665E3E-1D7E-2328-C692-A78B89DEB352}|pokemonTCG.tests.csproj|c:\\users\\candy\\onedrive - technological university dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\blazor ca\\pokemontcg_blazor\\pokemontcg.tests\\unittest1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{97665E3E-1D7E-2328-C692-A78B89DEB352}|pokemonTCG.tests.csproj|solutionrelative:unittest1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -14,8 +14,22 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UnitTest1.cs",
+              "DocumentMoniker": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\pokemonTCG.tests\\UnitTest1.cs",
+              "RelativeDocumentMoniker": "UnitTest1.cs",
+              "ToolTip": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG_blazor\\pokemonTCG.tests\\UnitTest1.cs",
+              "RelativeToolTip": "UnitTest1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T22:27:49.021Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
@@ -23,19 +37,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{bdada759-5db7-402f-96e3-402b17c8c5b4}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "UnitTest1.cs",
-              "DocumentMoniker": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG.tests\\UnitTest1.cs",
-              "RelativeDocumentMoniker": "UnitTest1.cs",
-              "ToolTip": "C:\\Users\\candy\\OneDrive - Technological University Dublin\\year 4 modules\\semester 7\\software architecture\\blazor\\Blazor CA\\pokemonTCG.tests\\UnitTest1.cs",
-              "RelativeToolTip": "UnitTest1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T22:27:49.021Z",
-              "EditorCaption": ""
             }
           ]
         }

@@ -21,7 +21,7 @@ public class PokedexE2ETests
 
         _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {
-            Headless = false,
+            Headless = true,
             SlowMo = 600
         });
 
