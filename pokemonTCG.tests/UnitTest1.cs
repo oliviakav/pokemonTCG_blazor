@@ -3,6 +3,7 @@ using NUnit.Framework;
 
 namespace pokemonTCG.tests;
 
+
 [TestFixture]
 public class PokedexE2ETests
 {
@@ -13,6 +14,12 @@ public class PokedexE2ETests
     private IBrowser _browser = null!;
     private IPage _page = null!;
 
+     [OneTimeSetUp]
+    public void InstallPlaywrightBrowsers()
+    {
+        Microsoft.Playwright.Program.Main(new[] { "install", "chromium" });
+    }
+   
     [SetUp]
     public async Task Setup()
     {
